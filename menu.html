@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - SALTEÑERIA CHIKIS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            padding-top: 50px;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Estilos del header */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .contenido-header {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: #ff8f46;
+            font-size: 22px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li a {
+            display: block;
+            text-decoration: none;
+            color: #111111;
+            margin: 0 20px;
+        }
+
+        nav ul li i {
+            display: block;
+            color: #111111;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        nav ul li:hover i {
+            color: #ff8f46;
+        }
+
+        .menu-title {
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            margin: 20px 0;
+            color: #ff8f46;
+            font-size: 40px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .menu-item img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-info {
+            padding: 20px;
+            flex: 1;
+        }
+        
+        .menu-info h3 {
+            color: #ff8f46;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .menu-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .precio {
+            font-size: 22px;
+            color: #ff8f46;
+            font-weight: bold;
+        }
+        
+        .btn-ordenar {
+            background: #ff8f46;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-ordenar:hover {
+            background: #f4721c;
+            transform: scale(1.05);
+        }
+
+        @media screen and (max-width: 768px) {
+            .menu-item {
+                flex-direction: column;
+            }
+            
+            .menu-item img {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .menu-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="inicio">
+        <header>
+            <div class="contenido-header">
+                <div class="logo">
+                    <h1>SALTEÑERIA CHIKIS</h1>
+                </div>
+                <nav id="nav">
+                    <ul>
+                        <li>
+                            <a href="index.html">
+                                <i class="fa-solid fa-house"></i>
+                                <span>INICIO</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" id="carrito-btn" onclick="toggleCarrito()">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span>CARRITO</span>
+                                <span class="carrito-cantidad">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    </section>
+
+    <div class="menu-container">
+        <h2 style="text-align: center; margin-bottom: 40px; color: #ff8f46;">Nuestro Menú</h2>
+        <h2 style="text-align: center; margin-bottom: 40px; color: black;">AQUI PUEDES ENCONTRAR QUE SALTEÑA PREFIERES Y EL SABOR DE TU REFRESCO!!</h2>
+        <div class="menu-item">
+            <img src="img/foto1.png" alt="Salteña Pizza">
+            <div class="menu-info">
+                <h3>SALTEÑA PIZZA</h3>
+                <p>Deliciosa salteña con sabor a pizza, rellena de queso, jamón y especias selectas.</p>
+                <div class="precio">Bs. 8.00</div>
+                <button class="btn-ordenar" onclick="agregarAlCarrito('Salteña Pizza', 12.00)">
+                    <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <img src="img/foto2.png" alt="Salteña Picante">
+            <div class="menu-info">
+                <h3>SALTEÑA PICANTE</h3>
+                <p>Tradicional salteña picante con carne de res, papa, cebolla y perejil.</p>
+                <div class="precio">Bs. 8.00</div>
+                <button class="btn-ordenar" onclick="agregarAlCarrito('Salteña Picante', 10.00)">
+                    <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <img src="img/foto3.png" alt="Salteña Fricase">
+            <div class="menu-info">
+                <h3>SALTEÑA FRICASE</h3>
+                <p>Innovadora salteña con el sabor del tradicional fricase boliviano.</p>
+                <div class="precio">Bs. 8.00</div>
+                <button class="btn-ordenar" onclick="agregarAlCarrito('Salteña Fricase', 13.00)">
+                    <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <img src="img/foto4.png" alt="Salteña Dulce">
+            <div class="menu-info">
+                <h3>SALTEÑA DULCE</h3>
+                <p>Deliciosa variante dulce, perfecta para los amantes de los postres.</p>
+                <div class="precio">Bs. 8.00</div>
+                <button class="btn-ordenar" onclick="agregarAlCarrito('Salteña Dulce', 11.00)">
+                    <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <img src="img/foto5.png" alt="Salteña Mixta">
+            <div class="menu-info">
+                <h3>SALTEÑA MIXTA</h3>
+                <p>La mejor combinación de sabores en una sola salteña.</p>
+                <div class="precio">Bs. 8.00</div>
+                <button class="btn-ordenar" onclick="agregarAlCarrito('Salteña Mixta', 12.00)">
+                    <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="carrito-container" class="carrito-oculto">
+        <div class="carrito-content">
+            <h2>Tu Carrito <i class="fa-solid fa-xmark" onclick="toggleCarrito()"></i></h2>
+            <div id="carrito-items"></div>
+            <div class="carrito-total">
+                <p>Total: Bs. <span id="total">0</span></p>
+            </div>
+            <button onclick="generarBoleta()" class="btn-pedido" style="margin-bottom: 10px;">
+                <i class="fa-solid fa-file-pdf"></i> Generar Boleta
+            </button>
+            <button onclick="realizarPedido()" class="btn-pedido">
+                <i class="fa-brands fa-whatsapp"></i> Realizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- SECCION REFRESCOS -->
+    <section id="refrescos">
+        <h2>REFRESCOS</h2>
+        <div class="fila">
+            <div class="item">
+                <div class="icono">
+                    <img src="img/sabor7.png" alt="">
+                </div>
+                <div class="info">
+                    <h3>COCA COLA</h3>
+                    <p>350ml</p>
+                    <div class="precio">Bs. 3.00</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Coca Cola 350ml', 5)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="icono">
+                    <img src="img/sabor8.jpg" alt="">
+                </div>
+                <div class="info">
+                    <h3>FANTA</h3>
+                    <p>350ml</p>
+                    <div class="precio">Bs. 3.00</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Fanta 350ml', 5)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="icono">
+                    <img src="img/sabor9.jpg" alt="">
+                </div>
+                <div class="info">
+                    <h3>SPRITE</h3>
+                    <p>350ml</p>
+                    <div class="precio">Bs. 3.00</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Sprite 350ml', 5)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="item">
+                <div class="icono">
+                    <img src="img/sabor10.jpg" alt="">
+                </div>
+                <div class="info">
+                    <h3>AQUARIUS</h3>
+                    <p>300ml</p>
+                    <div class="precio">Bs. 4.00</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Otro 350ml', 5)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="icono">
+                    <img src="img/sabor11.jpg" alt="">
+                </div>
+                <div class="info">
+                    <h3>HERVIDO</h3>
+                    <p>350ml</p>
+                    <div class="precio">Bs. 5.00</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Hervido', 5)">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    </section> 
+
+</body>
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+        font-family: 'Quicksand', sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+        padding-top: 50px;
+    }
+
+    .menu-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Estilos del header */
+    header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .contenido-header {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+    }
+
+    .logo {
+        color: #ff8f46;
+        font-size: 22px;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+    }
+
+    nav ul li a {
+        display: block;
+        text-decoration: none;
+        color: #111111;
+        margin: 0 20px;
+    }
+
+    nav ul li i {
+        display: block;
+        color: #111111;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    nav ul li:hover i {
+        color: #ff8f46;
+    }
+
+    .menu-title {
+        font-family: 'Dancing Script', cursive;
+        text-align: center;
+        margin: 20px 0;
+        color: #ff8f46;
+        font-size: 40px;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .menu-item img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .menu-info {
+        padding: 20px;
+        flex: 1;
+    }
+    
+    .menu-info h3 {
+        color: #ff8f46;
+        font-size: 24px;
+        margin-bottom: 10px;
+        font-family: 'Dancing Script', cursive;
+    }
+    
+    .menu-info p {
+        color: #666;
+        margin-bottom: 15px;
+    }
+    
+    .precio {
+        font-size: 22px;
+        color: #ff8f46;
+        font-weight: bold;
+    }
+    
+    .btn-ordenar {
+        background: #ff8f46;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-ordenar:hover {
+        background: #f4721c;
+        transform: scale(1.05);
+    }
+
+    @media screen and (max-width: 768px) {
+        .menu-item {
+            flex-direction: column;
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+        }
+        
+        .menu-info {
+            text-align: center;
+        }
+    }
+    
+    /* Estilos del carrito */
+    #carrito-container {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 400px;
+        height: 100vh;
+        background-color: white;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+        z-index: 1001;
+    }
+
+    #carrito-container.mostrar {
+        right: 0;
+    }
+
+    .carrito-content {
+        padding: 20px;
+    }
+
+    .carrito-content h2 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .carrito-content h2 i {
+        cursor: pointer;
+    }
+
+    .carrito-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .carrito-total {
+        margin-top: 20px;
+        text-align: right;
+        font-weight: bold;
+    }
+
+    .btn-pedido {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background-color: #ff8f46;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    .carrito-cantidad {
+        background-color: #ff8f46;
+        color: white;
+        padding: 2px 6px;
+        border-radius: 50%;
+        font-size: 12px;
+        margin-left: 5px;
+    }
+    
+/* ***************** */
+/* SECCION R E F R E S C O S */
+/* ***************** */
+#refrescos{
+    
+    padding: 50px 0;
+}
+#refrescos h2{
+    text-align: center;
+    font-weight: bold;
+    font-size: 30px;
+    
+}
+#refrescos .fila {
+    display: flex;
+    max-width: 1100px;
+    margin: auto;
+    justify-content: center;
+}
+
+#refrescos .fila .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 10px;
+    padding: 5px;
+    text-align: center;
+}
+
+#refrescos .fila .item .icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+    height: 300px;
+}
+
+#refrescos .fila .item .icono img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+
+
+#refrescos .fila .item .info {
+    margin-top: 10px;
+    text-align: center;
+    width: 100%;
+}
+#refrescos button{
+    display: block;
+    width: fit-content;
+    margin: auto;
+    margin-top: 20px;
+    font-size: 20px;
+    border:none;
+    background-color: #ff8f46;
+    color: #fff;
+    padding: 7px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+
+</style>
